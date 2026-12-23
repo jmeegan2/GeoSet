@@ -33,6 +33,12 @@ import {
   clusterMinPoints,
   clusterRadius,
   textLabelColumn,
+  qualtricsImagesEnabled,
+  qualtricsStreetAddressColumn,
+  qualtricsAptSuiteColumn,
+  qualtricsCityColumn,
+  qualtricsStateColumn,
+  qualtricsZipcodeColumn,
 } from '../../utils/Shared_DeckGL';
 import { dndGeojsonColumn } from '../../utils/sharedDndControls';
 import JsonEditorControl from '../../components/JsonEditorControl';
@@ -220,6 +226,57 @@ const config: ControlPanelConfig = {
         [minMaxZoomSlider],
         [hoverDataColumns],
         [featureInfoColumns],
+        [qualtricsImagesEnabled],
+        [
+          {
+            name: qualtricsStreetAddressColumn.name,
+            config: {
+              ...qualtricsStreetAddressColumn.config,
+              visibility: ({ controls }: { controls: any }) =>
+                controls?.qualtricsImagesEnabled?.value === true,
+            },
+          },
+        ],
+        [
+          {
+            name: qualtricsAptSuiteColumn.name,
+            config: {
+              ...qualtricsAptSuiteColumn.config,
+              visibility: ({ controls }: { controls: any }) =>
+                controls?.qualtricsImagesEnabled?.value === true,
+            },
+          },
+        ],
+        [
+          {
+            name: qualtricsCityColumn.name,
+            config: {
+              ...qualtricsCityColumn.config,
+              visibility: ({ controls }: { controls: any }) =>
+                controls?.qualtricsImagesEnabled?.value === true,
+            },
+          },
+        ],
+        [
+          {
+            name: qualtricsStateColumn.name,
+            config: {
+              ...qualtricsStateColumn.config,
+              visibility: ({ controls }: { controls: any }) =>
+                controls?.qualtricsImagesEnabled?.value === true,
+            },
+          },
+        ],
+        [
+          {
+            name: qualtricsZipcodeColumn.name,
+            config: {
+              ...qualtricsZipcodeColumn.config,
+              visibility: ({ controls }: { controls: any }) =>
+                controls?.qualtricsImagesEnabled?.value === true,
+            },
+          },
+        ],
         [
           {
             name: 'geojsonConfig',

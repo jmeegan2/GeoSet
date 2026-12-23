@@ -1202,12 +1202,14 @@ const DeckGLGeoJson = (props: DeckGLGeoJsonProps) => {
     return { minZoom: slider[0], maxZoom: slider[1] };
   }, [formData.minMaxZoomSlider]);
 
-  // Only pass click handler when there are feature info columns configured.
+  // Only pass click handler when there are feature info columns configured or
+  // Qualtrics Images is enabled.
   // Without this guard, pickable is always true (due to onFeatureClick being
   // truthy), which forces deck.gl to run GPU picking on every mouse move even
   // when there's no hover data — a significant per-frame cost for polygons.
   const effectiveClickHandler =
-    featureInfoColumnNames && featureInfoColumnNames.length > 0
+    (featureInfoColumnNames && featureInfoColumnNames.length > 0) ||
+    formData.qualtricsImagesEnabled
       ? handleFeatureClick
       : undefined;
 
@@ -1372,6 +1374,7 @@ const DeckGLGeoJson = (props: DeckGLGeoJsonProps) => {
           feature={clickedFeature}
           onClose={handleClosePopup}
           featureInfoColumnNames={featureInfoColumnNames}
+          showQualtricsImages={Boolean(formData.qualtricsImagesEnabled)}
           position="right"
         />
       )}

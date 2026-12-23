@@ -210,6 +210,61 @@ export const featureInfoColumns = {
   },
 };
 
+export const qualtricsImagesEnabled = {
+  name: 'qualtricsImagesEnabled',
+  config: {
+    type: 'CheckboxControl',
+    label: t('Enable Qualtrics Images'),
+    default: false,
+    renderTrigger: true,
+    description: t(
+      'Look up and display survey images for map locations using the configured address fields.',
+    ),
+  },
+};
+
+const qualtricsAddressColumn = (name, label, description) => ({
+  name,
+  config: {
+    ...sharedControls.groupby,
+    label: t(label),
+    multi: false,
+    default: null,
+    clearable: true,
+    description: t(description),
+  },
+});
+
+export const qualtricsStreetAddressColumn = qualtricsAddressColumn(
+  'qualtricsStreetAddressColumn',
+  'Street Address',
+  'Select the column containing the street address used to match the Qualtrics survey.',
+);
+
+export const qualtricsAptSuiteColumn = qualtricsAddressColumn(
+  'qualtricsAptSuiteColumn',
+  'Apt, Suite, etc. (optional)',
+  'Select the optional column containing the apartment or suite information.',
+);
+
+export const qualtricsCityColumn = qualtricsAddressColumn(
+  'qualtricsCityColumn',
+  'City',
+  'Select the column containing the city used to match the Qualtrics survey.',
+);
+
+export const qualtricsStateColumn = qualtricsAddressColumn(
+  'qualtricsStateColumn',
+  'State',
+  'Select the column containing the state used to match the Qualtrics survey.',
+);
+
+export const qualtricsZipcodeColumn = qualtricsAddressColumn(
+  'qualtricsZipcodeColumn',
+  'Zipcode',
+  'Select the column containing the ZIP code used to match the Qualtrics survey.',
+);
+
 export const textLabelColumn = {
   name: 'textLabelColumn',
   config: {

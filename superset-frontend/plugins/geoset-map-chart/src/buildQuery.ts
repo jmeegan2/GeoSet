@@ -34,6 +34,13 @@ export default function buildQuery(formData: QueryFormData) {
       : undefined;
   const hoverCols = (formData.hoverDataColumns ?? []) as any[];
   const featureCols = (formData.featureInfoColumns ?? []) as any[];
+  const qualtricsAddressCols = [
+    formData.qualtricsStreetAddressColumn,
+    formData.qualtricsAptSuiteColumn,
+    formData.qualtricsCityColumn,
+    formData.qualtricsStateColumn,
+    formData.qualtricsZipcodeColumn,
+  ].filter(Boolean);
   const textLabelCol = formData.textLabelColumn;
 
   // Throw if duplicates within a column group
@@ -49,6 +56,10 @@ export default function buildQuery(formData: QueryFormData) {
   checkDupes(hoverCols, 'Hover-Over Data');
   checkDupes(featureCols, 'Additional Details');
 
+  if (formData.qualtricsImagesEnabled) {
+    checkDupes(qualtricsAddressCols, 'Qualtrics Address Fields');
+  }
+
   const geojsonExpr = `ST_AsGeoJSON(${geojsonCol}, 6)`;
 
   // Build columns array
@@ -61,6 +72,7 @@ export default function buildQuery(formData: QueryFormData) {
     dimension,
     ...hoverCols,
     ...featureCols,
+    ...(formData.qualtricsImagesEnabled ? qualtricsAddressCols : []),
     metricColumn,
     sizeColumn,
     textLabelCol,

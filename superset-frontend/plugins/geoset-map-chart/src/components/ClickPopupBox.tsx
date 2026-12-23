@@ -17,6 +17,12 @@
  * under the License.
  */
 import { styled } from '@superset-ui/core';
+import meanCatImage from '../assets/mean-cat.jpg';
+
+const placeholderQualtricsImages = Array.from(
+  { length: 10 },
+  () => meanCatImage,
+);
 
 // MapControls: top 12px + height 32px + padding 12px = 56px from top
 const MAP_CONTROLS_OFFSET = 56;
@@ -111,6 +117,21 @@ const PropertyValue = styled.span`
   `}
 `;
 
+const ImageGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+`;
+
+const ImageTile = styled.img`
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid ${({ theme }) => theme.colorBorderSecondary};
+`;
+
 export interface ClickedFeatureInfo {
   properties: Record<string, any>;
 }
@@ -119,6 +140,7 @@ export interface ClickPopupBoxProps {
   feature: ClickedFeatureInfo;
   onClose: () => void;
   featureInfoColumnNames?: string[];
+  showQualtricsImages?: boolean;
   position?: 'left' | 'right';
 }
 
@@ -126,6 +148,7 @@ export default function ClickPopupBox({
   feature,
   onClose,
   featureInfoColumnNames,
+  showQualtricsImages = false,
   position = 'right',
 }: ClickPopupBoxProps) {
   const props = feature.properties || {};
@@ -136,7 +159,7 @@ export default function ClickPopupBox({
   );
 
   // Don't render if no columns are configured or no matching properties
-  if (entries.length === 0) {
+  if (entries.length === 0 && !showQualtricsImages) {
     return null;
   }
 
@@ -155,6 +178,17 @@ export default function ClickPopupBox({
             <PropertyValue>{String(value ?? '')}</PropertyValue>
           </PropertyRow>
         ))}
+        {showQualtricsImages && (
+          <ImageGrid aria-label="Qualtrics images">
+            {placeholderQualtricsImages.map((image, index) => (
+              <ImageTile
+                key={`qualtrics-placeholder-${index}`}
+                src={image}
+                alt={`Qualtrics survey placeholder ${index + 1}`}
+              />
+            ))}
+          </ImageGrid>
+        )}
       </PopupContent>
     </StyledPopup>
   );
